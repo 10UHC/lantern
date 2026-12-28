@@ -1,0 +1,45 @@
+{
+  "name": "lantern",
+  "version": "1.0.0",
+  "description": "Lightweight Chromium-based browser",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/",
+    "dist": "electron-builder --win"
+  },
+  "author": "Lantern",
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "dependencies": {
+    "@ghostery/adblocker-electron": "^2.20.3",
+    "cross-fetch": "^4.1.0",
+    "electron-chrome-context-menu": "^1.1.0",
+    "electron-chrome-extensions": "^4.10.0",
+    "electron-chrome-web-store": "^0.13.0"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "local.lantern.browser",
+    "productName": "Lantern",
+    "files": [
+      "src/**",
+      "build/icon.png"
+    ],
+    "electronLanguages": [
+      "en-US"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "include": "build/installer.nsh"
+    }
+  }
+}
